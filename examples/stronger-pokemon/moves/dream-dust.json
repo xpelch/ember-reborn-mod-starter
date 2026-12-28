@@ -1,0 +1,13 @@
+{
+  "id": "dream-dust",
+  "like": "psybeam",
+  "name": {
+    "en": "DREAM DUST",
+    "fr": "POUDREVE"
+  },
+  "type": "bug",
+  "power": 70,
+  "accuracy": 100,
+  "pp": 15,
+  "animation": "silver-wind"
+}

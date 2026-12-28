@@ -1,0 +1,39 @@
+{
+  "id": "camper-leo",
+  "map": "route-1",
+  "x": 15,
+  "y": 34,
+  "facing": "west",
+  "sight": 3,
+  "appearance": "camper",
+  "class": "camper",
+  "name": "LEO",
+  "party": [
+    {
+      "species": "pidgey",
+      "level": 4
+    },
+    {
+      "species": "rattata",
+      "level": 5,
+      "moves": [
+        "tackle",
+        "tail-whip"
+      ]
+    }
+  ],
+  "texts": {
+    "intro": {
+      "en": "Hold on! Nobody leaves Pallet without facing my team first!",
+      "fr": "Attends ! Personne ne quitte Bourg Palette sans affronter mon équipe !"
+    },
+    "defeat": {
+      "en": "Wow, you're the real deal.",
+      "fr": "Bravo, tu es vraiment doué."
+    },
+    "after": {
+      "en": "I'll train by the campfire tonight. Next time, I win!",
+      "fr": "Je vais m'entraîner ce soir. La prochaine fois, je gagne !"
+    }
+  }
+}

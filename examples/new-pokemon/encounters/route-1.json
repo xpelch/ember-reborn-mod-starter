@@ -1,0 +1,18 @@
+[
+  {
+    "map": "route-1",
+    "table": "land",
+    "slot": 0,
+    "species": "new-pokemon:species/cinderkit",
+    "min_level": 4,
+    "max_level": 5
+  },
+  {
+    "map": "route-1",
+    "table": "land",
+    "slot": 2,
+    "species": "new-pokemon:species/cinderkit",
+    "min_level": 4,
+    "max_level": 5
+  }
+]

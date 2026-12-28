@@ -1,0 +1,19 @@
+{
+  "$schema": "../../sdk/docs/gen3-content-mod.v1.schema.json",
+  "format": "gen3-content-mod",
+  "format_version": 3,
+  "mod": {
+    "id": "new-trainer",
+    "version": "1.0.0",
+    "name": {
+      "en": "New Trainer",
+      "fr": "Nouveau dresseur"
+    },
+    "description": {
+      "en": "A camper waits on Route 1.",
+      "fr": "Un campeur attend sur la Route 1."
+    },
+    "game": "pokemon:game/firered"
+  },
+  "trainers": []
+}

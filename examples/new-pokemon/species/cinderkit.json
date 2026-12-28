@@ -1,0 +1,86 @@
+{
+  "id": "cinderkit",
+  "like": "vulpix",
+  "name": {
+    "en": "CINDERKIT",
+    "fr": "BRAISOU"
+  },
+  "types": [
+    "fire"
+  ],
+  "abilities": [
+    "flash-fire"
+  ],
+  "growth_rate": "medium_fast",
+  "base_experience": 64,
+  "base_stats": {
+    "hp": 48,
+    "attack": 46,
+    "defense": 44,
+    "speed": 72,
+    "special_attack": 68,
+    "special_defense": 62
+  },
+  "learnset": [
+    {
+      "level": 1,
+      "move": "tackle"
+    },
+    {
+      "level": 1,
+      "move": "tail-whip"
+    },
+    {
+      "level": 5,
+      "move": "ember"
+    },
+    {
+      "level": 9,
+      "move": "quick-attack"
+    },
+    {
+      "level": 16,
+      "move": "flame-wheel"
+    },
+    {
+      "level": 30,
+      "move": "flamethrower"
+    }
+  ],
+  "pictures": {
+    "front": {
+      "file": "assets/cinderkit_front.png",
+      "sha256": "069aac2015bfce7418db96bbf9d3b70014d6deb6b6271aa7eb9151c34a5b79ca"
+    },
+    "back": {
+      "file": "assets/cinderkit_back.png",
+      "sha256": "b11d5cac189dad88eb7a898c8bcf14cab0c1e8485c06c448936ed461b82bbf91"
+    },
+    "shiny_palette": {
+      "file": "assets/cinderkit_shiny.pal",
+      "sha256": "19d982ff826363b96985c841543d6e7a8f9d8ab4fb02b2ce622e9d64f5f57156"
+    },
+    "front_y_offset": 4,
+    "back_y_offset": 4
+  },
+  "icon": {
+    "file": "assets/cinderkit_icon.png",
+    "sha256": "8158bf7bb597c18b163500b30a01f093c956484a9017a7c5b0bfed62b8e7846a"
+  },
+  "cry": {
+    "file": "assets/cinderkit_cry.wav",
+    "sha256": "7c30cef2d57efcd2c6558216e2cf0ebc6b062b46068c110dcdf8587cd7aafda2"
+  },
+  "pokedex": {
+    "category": {
+      "en": "SPARK FOX",
+      "fr": "RENARD FEU"
+    },
+    "height_dm": 6,
+    "weight_hg": 85,
+    "description": {
+      "en": "It curls beside shrine braziers at dusk. Its blazing tail leaves warm ash trails.",
+      "fr": "Il se blottit pres des braseros au crepuscule. Sa queue laisse de chaudes cendres."
+    }
+  }
+}

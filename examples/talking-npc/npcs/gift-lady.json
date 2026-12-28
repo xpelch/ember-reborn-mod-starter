@@ -1,0 +1,10 @@
+{
+  "id": "gift-lady",
+  "map": "pallet-town",
+  "x": 8,
+  "y": 8,
+  "facing": "south",
+  "appearance": "woman-2",
+  "solid": true,
+  "script": "gift-lady-talk"
+}

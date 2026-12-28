@@ -1,0 +1,22 @@
+{
+  "$schema": "../../sdk/docs/gen3-content-mod.v1.schema.json",
+  "format": "gen3-content-mod",
+  "format_version": 3,
+  "mod": {
+    "id": "talking-npc",
+    "version": "1.0.0",
+    "name": {
+      "en": "Talking Character",
+      "fr": "Personnage qui parle"
+    },
+    "description": {
+      "en": "A woman in Pallet Town asks a question and gives a gift once.",
+      "fr": "Une femme de Bourg Palette pose une question et offre un cadeau une fois."
+    },
+    "game": "pokemon:game/firered"
+  },
+  "flags": [
+    "gift-given"
+  ],
+  "trainers": []
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "map": "route-1",
+    "table": "land",
+    "slot": 0,
+    "species": "growlithe",
+    "min_level": 3,
+    "max_level": 4
+  },
+  {
+    "map": "route-1",
+    "table": "land",
+    "slot": 1,
+    "species": "ralts",
+    "min_level": 3,
+    "max_level": 4
+  },
+  {
+    "map": "route-1",
+    "table": "land",
+    "slot": 10,
+    "species": "dratini",
+    "min_level": 5,
+    "max_level": 5
+  }
+]

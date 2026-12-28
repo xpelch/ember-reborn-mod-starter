@@ -1,0 +1,19 @@
+{
+  "$schema": "../../sdk/docs/gen3-content-mod.v1.schema.json",
+  "format": "gen3-content-mod",
+  "format_version": 3,
+  "mod": {
+    "id": "wild-pokemon",
+    "version": "1.0.0",
+    "name": {
+      "en": "Wild Pokemon",
+      "fr": "Pokemon sauvages"
+    },
+    "description": {
+      "en": "New wild Pokemon on Route 1.",
+      "fr": "De nouveaux Pokemon sauvages sur la Route 1."
+    },
+    "game": "pokemon:game/firered"
+  },
+  "trainers": []
+}

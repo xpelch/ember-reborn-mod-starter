@@ -1,0 +1,18 @@
+[
+  {
+    "map": "new-place:map/hidden-clearing",
+    "table": "land",
+    "slot": 0,
+    "species": "vulpix",
+    "min_level": 6,
+    "max_level": 8
+  },
+  {
+    "map": "new-place:map/hidden-clearing",
+    "table": "land",
+    "slot": 1,
+    "species": "growlithe",
+    "min_level": 6,
+    "max_level": 8
+  }
+]

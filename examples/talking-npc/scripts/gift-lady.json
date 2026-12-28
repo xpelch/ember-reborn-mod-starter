@@ -1,0 +1,107 @@
+{
+  "id": "gift-lady-talk",
+  "commands": [
+    {
+      "op": "lock"
+    },
+    {
+      "op": "face_player"
+    },
+    {
+      "op": "if_flag",
+      "flag": "gift-given",
+      "is_set": true,
+      "goto": "already_given"
+    },
+    {
+      "op": "yes_no",
+      "text": {
+        "en": "Are you going on an adventure?",
+        "fr": "Tu pars à l'aventure ?"
+      },
+      "yes": "give",
+      "no": "refuse"
+    },
+    {
+      "op": "label",
+      "name": "give"
+    },
+    {
+      "op": "give_item",
+      "item": "rare-candy",
+      "quantity": 3,
+      "if_full": "bag_full"
+    },
+    {
+      "op": "set_flag",
+      "flag": "gift-given"
+    },
+    {
+      "op": "play_fanfare",
+      "cue": "pokemon:sound/mus-obtain-item",
+      "wait": true
+    },
+    {
+      "op": "message",
+      "text": {
+        "en": "Then take these three RARE CANDIES!",
+        "fr": "Alors prends ces trois SUPER BONBONS !"
+      }
+    },
+    {
+      "op": "goto",
+      "label": "finish"
+    },
+    {
+      "op": "label",
+      "name": "bag_full"
+    },
+    {
+      "op": "message",
+      "text": {
+        "en": "Your BAG is full. Come back later!",
+        "fr": "Ton SAC est plein. Reviens plus tard !"
+      }
+    },
+    {
+      "op": "goto",
+      "label": "finish"
+    },
+    {
+      "op": "label",
+      "name": "refuse"
+    },
+    {
+      "op": "message",
+      "text": {
+        "en": "Come back when you feel brave.",
+        "fr": "Reviens quand tu seras prêt."
+      }
+    },
+    {
+      "op": "goto",
+      "label": "finish"
+    },
+    {
+      "op": "label",
+      "name": "already_given"
+    },
+    {
+      "op": "message",
+      "text": {
+        "en": "Send me a postcard!",
+        "fr": "Envoie-moi une carte postale !"
+      }
+    },
+    {
+      "op": "label",
+      "name": "finish"
+    },
+    {
+      "op": "release"
+    },
+    {
+      "op": "end"
+    }
+  ]
+}

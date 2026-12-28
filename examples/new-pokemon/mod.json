@@ -1,0 +1,19 @@
+{
+  "$schema": "../../sdk/docs/gen3-content-mod.v1.schema.json",
+  "format": "gen3-content-mod",
+  "format_version": 3,
+  "mod": {
+    "id": "new-pokemon",
+    "version": "1.0.0",
+    "name": {
+      "en": "New Pokemon",
+      "fr": "Nouveau Pokemon"
+    },
+    "description": {
+      "en": "Cinderkit, an original Fire type, lives on Route 1.",
+      "fr": "Braisou, un type Feu original, vit sur la Route 1."
+    },
+    "game": "pokemon:game/firered"
+  },
+  "trainers": []
+}

@@ -1,0 +1,9 @@
+sdk/
+/ember-mod-sdk-*.zip
+dist/
+.play/
+.work/
+*.gba
+*.sav
+*.g3sav
+Thumbs.db

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../sdk/docs/gen3-content-mod.v1.schema.json",
+  "format": "gen3-content-mod",
+  "format_version": 3,
+  "mod": {
+    "id": "new-place",
+    "version": "1.0.0",
+    "name": {
+      "en": "New Place",
+      "fr": "Nouveau lieu"
+    },
+    "description": {
+      "en": "A hidden clearing, reached by talking to a trainer in Pallet Town.",
+      "fr": "Une clairière cachée, accessible en parlant à une dresseuse de Bourg Palette."
+    },
+    "game": "pokemon:game/firered"
+  },
+  "trainers": []
+}

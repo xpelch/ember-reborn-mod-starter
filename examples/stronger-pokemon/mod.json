@@ -1,0 +1,24 @@
+{
+  "$schema": "../../sdk/docs/gen3-content-mod.v1.schema.json",
+  "format": "gen3-content-mod",
+  "format_version": 3,
+  "mod": {
+    "id": "stronger-pokemon",
+    "version": "1.0.0",
+    "name": {
+      "en": "Stronger Pokemon",
+      "fr": "Pokemon plus forts"
+    },
+    "description": {
+      "en": "A faster Butterfree, a new move, and running shoes that work indoors.",
+      "fr": "Un Papilusion plus rapide, une nouvelle attaque et la course en intérieur."
+    },
+    "game": "pokemon:game/firered"
+  },
+  "gameplay_rules": {
+    "indoor_running": true,
+    "reusable_tms": true,
+    "show_type_effectiveness": true
+  },
+  "trainers": []
+}

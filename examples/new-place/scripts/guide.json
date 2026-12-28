@@ -1,0 +1,39 @@
+{
+  "id": "guide-talk",
+  "commands": [
+    {
+      "op": "lock"
+    },
+    {
+      "op": "face_player"
+    },
+    {
+      "op": "yes_no",
+      "text": {
+        "en": "Shall I take you to the hidden clearing?",
+        "fr": "Je t'emmène à la clairière cachée ?"
+      },
+      "yes": "go",
+      "no": "stay"
+    },
+    {
+      "op": "label",
+      "name": "go"
+    },
+    {
+      "op": "warp",
+      "map": "new-place:map/hidden-clearing",
+      "spawn": "new-place:spawn/hollow-entry"
+    },
+    {
+      "op": "label",
+      "name": "stay"
+    },
+    {
+      "op": "release"
+    },
+    {
+      "op": "end"
+    }
+  ]
+}

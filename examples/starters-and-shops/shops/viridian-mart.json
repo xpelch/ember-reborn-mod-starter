@@ -1,0 +1,13 @@
+{
+  "id": "viridian-city-mart-clerk",
+  "items": [
+    "poke-ball",
+    "great-ball",
+    "potion",
+    "antidote",
+    {
+      "item": "rare-candy",
+      "price": 3000
+    }
+  ]
+}

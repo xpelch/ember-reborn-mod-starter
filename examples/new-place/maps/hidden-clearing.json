@@ -1,0 +1,19 @@
+{
+  "id": "hidden-clearing",
+  "source": {
+    "file": "maps/hidden-clearing.tmj",
+    "sha256": "64f3dc200e86595fcc2c17e4ba23ae122212d517520ce0411d4176ce4cf5d109"
+  },
+  "name": {
+    "en": "HIDDEN CLEARING",
+    "fr": "CLAIRIERE"
+  },
+  "primary_tileset": "pokemon:tileset/general",
+  "secondary_tileset": "pokemon:tileset/pallet-town",
+  "weather": "sunny",
+  "is_dark": false,
+  "music": "pokemon:sound/mus-cinnabar",
+  "allow_running": true,
+  "allow_cycling": true,
+  "allow_escaping": false
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "../../sdk/docs/gen3-content-mod.v1.schema.json",
+  "format": "gen3-content-mod",
+  "format_version": 3,
+  "mod": {
+    "id": "starters-and-shops",
+    "version": "1.0.0",
+    "name": {
+      "en": "Starters and Shops",
+      "fr": "Starters et boutiques"
+    },
+    "description": {
+      "en": "Three other starters, a bigger Viridian shop and an item on the ground.",
+      "fr": "Trois autres starters, une boutique de Jadielle plus fournie et un objet au sol."
+    },
+    "game": "pokemon:game/firered"
+  },
+  "starters": {
+    "bulbasaur": "chikorita",
+    "squirtle": "totodile",
+    "charmander": {
+      "species": "cyndaquil",
+      "level": 5,
+      "held_item": "oran-berry"
+    }
+  },
+  "trainers": []
+}

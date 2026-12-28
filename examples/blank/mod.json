@@ -1,0 +1,19 @@
+{
+  "$schema": "../../sdk/docs/gen3-content-mod.v1.schema.json",
+  "format": "gen3-content-mod",
+  "format_version": 3,
+  "mod": {
+    "id": "blank",
+    "version": "1.0.0",
+    "name": {
+      "en": "My Mod",
+      "fr": "Mon mod"
+    },
+    "description": {
+      "en": "What this mod does.",
+      "fr": "Ce que fait ce mod."
+    },
+    "game": "pokemon:game/firered"
+  },
+  "trainers": []
+}
