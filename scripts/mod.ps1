@@ -31,7 +31,7 @@ Usage: mod <command>
   check [<id>]                  Check one mod, or every mod and example
   stamp <id>                    Refresh the fingerprints after a picture, sound or map changed
   find <kind> [text]            Look up the game's own ids (find species pika)
-  play <id> [--my-save]         Try a mod on a practice save (a new game, or a copy of yours)
+  play <id>... [--my-save]      Try mods on a practice save (a new game, or a copy of yours)
   install <id>                  Put a mod in your real game
   share <id>                    Make a zip to send to a friend
   tool <arguments>              Run gen3-mod-tool directly
@@ -160,6 +160,14 @@ function Get-RequiredFolders {
     }
 }
 
+function Get-RequiredKitFolders {
+    param([string] $ModFolder)
+
+    Get-RequiredFolders $ModFolder |
+        Select-Object -Unique |
+        Where-Object { (Split-Path -Parent $_) -eq $modsDir }
+}
+
 function Test-Mod {
     param(
         [string] $ModFolder,
@@ -210,7 +218,7 @@ function Get-SdkZip {
         Invoke-WebRequest -UseBasicParsing -Uri $Lock.url -OutFile $zip
     }
     catch {
-        Stop-WithMessage "The download failed: $($Lock.url) $($_.Exception.Message)"
+        Stop-WithMessage "The download failed: $($Lock.url) $($_.Exception.Message) If you have $zipName, put it in this folder and run setup again."
     }
     return $zip
 }
@@ -449,37 +457,62 @@ function Start-PracticeGame {
     Start-Process -FilePath $game.Launcher -ArgumentList $launchArguments -WorkingDirectory $game.Folder
 }
 
-function Get-MyGameMods {
-    param([string] $ModFolder)
-
+function Get-EnabledModIds {
     $config = Join-Path $gameData 'user-config-v1'
     if (-not (Test-Path -LiteralPath $config)) {
         return
     }
     $setting = 'content_mods='
     $line = Get-Content -LiteralPath $config | Where-Object { $_.StartsWith($setting) } | Select-Object -First 1
-    if (-not $line) {
-        return
+    if ($line) {
+        $line.Substring($setting.Length).Split(',') | Where-Object { $_ }
+    }
+}
+
+function Get-LoadOrder {
+    param([string[]] $ModFolders)
+
+    $ModFolders | ForEach-Object { Get-RequiredFolders $_; $_ } | Select-Object -Unique
+}
+
+function Get-LoadOrderInMyGame {
+    param([string[]] $ModFolders)
+
+    $testedFolders = @(Get-LoadOrder $ModFolders)
+    $enabledFolders = foreach ($modId in Get-EnabledModIds) {
+        $testedCopy = $testedFolders | Where-Object { (Split-Path -Leaf $_) -eq $modId }
+        $folder = if ($testedCopy) { $testedCopy } else { Join-Path $gameMods $modId }
+        if (Test-Path -LiteralPath (Join-Path $folder 'mod.json')) {
+            $folder
+        }
     }
 
-    $line.Substring($setting.Length).Split(',') |
-        Where-Object { $_ -and $_ -ne (Split-Path -Leaf $ModFolder) } |
-        ForEach-Object { Join-Path $gameMods $_ } |
-        Where-Object { Test-Path -LiteralPath (Join-Path $_ 'mod.json') }
+    @($enabledFolders) + $testedFolders |
+        Where-Object { $_ } |
+        ForEach-Object { if ($testedFolders -contains $_) { Get-RequiredFolders $_ }; $_ } |
+        Select-Object -Unique
+}
+
+function Assert-FitTogether {
+    param(
+        [string[]] $LoadOrder,
+        [string] $Refusal
+    )
+
+    if ($LoadOrder.Count -lt 2) {
+        return
+    }
+    $others = $LoadOrder | Select-Object -SkipLast 1
+    if (-not (Test-Mod $LoadOrder[-1] $others)) {
+        Stop-WithMessage $Refusal
+    }
 }
 
 function Assert-FitsMyGame {
-    param([string] $ModFolder)
-
-    $others = @(Get-MyGameMods $ModFolder) + @(Get-RequiredFolders $ModFolder) | Select-Object -Unique
-    if (-not $others) {
-        return
-    }
+    param([string[]] $LoadOrder)
 
     Write-Host 'Checking it next to the mods your game uses...'
-    if (-not (Test-Mod $ModFolder $others)) {
-        Stop-WithMessage 'The mod works alone but clashes with a mod that is switched on in your game (see above).'
-    }
+    Assert-FitTogether $LoadOrder 'The mod works alone but clashes with a mod that is switched on in your game (see above).'
 }
 
 function Assert-PracticeGameIsClosed {
@@ -495,28 +528,32 @@ function Assert-PracticeGameIsClosed {
 function Invoke-PlayCommand {
     param([string[]] $Arguments)
 
-    if ($Arguments.Count -lt 1) {
+    $modIds = @($Arguments | Where-Object { $_ -ne '--my-save' })
+    if ($modIds.Count -lt 1) {
         Stop-WithMessage $usage
     }
     Assert-ReadyToCheck
     Assert-PracticeGameIsClosed
-    $folder = Get-ModFolder $Arguments[0]
-    Assert-ModIsValid $folder
+    $folders = @($modIds | ForEach-Object { Get-ModFolder $_ })
+    $folders | ForEach-Object { Assert-ModIsValid $_ }
 
-    $modFolders = @(Get-RequiredFolders $folder) + $folder
     if ($Arguments -contains '--my-save') {
         $practiceDir = Join-Path $practiceRoot 'my-save'
         # A save that holds something from a mod only opens when that mod is on.
-        Assert-FitsMyGame $folder
-        $modFolders = @(Get-MyGameMods $folder) + $modFolders
+        $loadOrder = @(Get-LoadOrderInMyGame $folders)
+        Assert-FitsMyGame $loadOrder
         Copy-MySaveToPractice $practiceDir
     }
     else {
         $practiceDir = Join-Path $practiceRoot 'new-game'
+        $loadOrder = @(Get-LoadOrder $folders)
+        if ($folders.Count -gt 1) {
+            Assert-FitTogether $loadOrder 'Each mod works alone but they clash with each other (see above).'
+        }
     }
 
     Copy-GameSettingsToPractice $practiceDir
-    Start-PracticeGame $practiceDir @($modFolders | Select-Object -Unique)
+    Start-PracticeGame $practiceDir $loadOrder
     Write-Host 'The game is opening with your mod, on a practice save. Your real save is not used.'
     Write-Host 'After a change to the mod: save (START menu), close the game, run play again, choose Continue.'
 }
@@ -544,9 +581,15 @@ function Invoke-InstallCommand {
     if (Test-IsFromModHub $modId) {
         Stop-WithMessage "'$modId' is already installed from the Mod Hub. Give your mod another id."
     }
+    $missingIds = Get-RequiredKitFolders $folder |
+        ForEach-Object { Split-Path -Leaf $_ } |
+        Where-Object { -not (Test-Path -LiteralPath (Join-Path $gameMods $_)) }
+    if ($missingIds) {
+        Stop-WithMessage "'$modId' needs these mods in your game. Install them first, in this order: $($missingIds -join ', ')"
+    }
     $target = Join-Path $gameMods $modId
     Assert-ModIsValid $folder
-    Assert-FitsMyGame $folder
+    Assert-FitsMyGame @(Get-LoadOrderInMyGame $folder)
 
     if (Test-Path -LiteralPath $target) {
         Write-Host "The version that was there is kept in $(Move-ToBackup $target)"
@@ -570,13 +613,17 @@ function Invoke-ShareCommand {
     $distDir = Join-Path $kitRoot 'dist'
     $zip = Join-Path $distDir "$($modFile.mod.id)-$($modFile.mod.version).zip"
     New-Item -ItemType Directory -Force $distDir | Out-Null
-    Compress-Archive -Force -LiteralPath $folder -DestinationPath $zip
+    $kitFolders = @(Get-RequiredKitFolders $folder)
+    Compress-Archive -Force -LiteralPath ($kitFolders + $folder) -DestinationPath $zip
 
     Write-Host "Made $zip"
     Write-Host 'Your friend unzips it into %APPDATA%\gen3-engine\launcher\mods, then switches it on in Plugins.'
-    $requiredIds = @(Get-RequiredIds $modFile)
-    if ($requiredIds.Count -gt 0) {
-        Write-Host "They also need, from the Mod Hub: $($requiredIds -join ', ')"
+    if ($kitFolders.Count -gt 0) {
+        Write-Host "The zip also holds the mods it needs: $(($kitFolders | ForEach-Object { Split-Path -Leaf $_ }) -join ', ')"
+    }
+    $hubIds = @(Get-RequiredFolders $folder | Where-Object { $kitFolders -notcontains $_ } | ForEach-Object { Split-Path -Leaf $_ } | Select-Object -Unique)
+    if ($hubIds.Count -gt 0) {
+        Write-Host "They also need, from the Mod Hub: $($hubIds -join ', ')"
     }
 }
 
