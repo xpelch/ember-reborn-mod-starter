@@ -97,6 +97,14 @@ and offer the closest thing that works.
   to stay switched on for that save to open. Say so before `install`.
 - Change a mod's `version` each time they install or share an update.
 
+## Versions and Git
+
+- When this folder is a Git repository, commit each version the player tried and
+  liked, so they can always go back to it. Push when they ask to save it online,
+  and remind them once that a fork is public.
+- Keep changes inside `mods/`, so a newer kit arrives without conflicts. To update
+  it: **Sync fork** on GitHub, `git pull`, then `mod setup`.
+
 ## What belongs in a mod
 
 Pictures, sounds, maps and texts are made for the mod, or free to share with
