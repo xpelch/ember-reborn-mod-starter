@@ -16,8 +16,9 @@ in Bash and `.\mod.cmd` in PowerShell. Run it alone to list the commands.
    ends with "Everything works"; otherwise it says what the player has to do,
    such as opening the game once.
 2. **Agree on a first version.** Turn the idea into one small thing they can see
-   in the game within minutes. Bigger ideas grow from there, one playable step
-   at a time.
+   in the game within minutes, and decide which mod it belongs to (see
+   [How mods fit together](#how-mods-fit-together)). Bigger ideas grow from
+   there, one playable step at a time.
 3. **Start from the closest example** in the table below:
    `mod new <id> "Name" --from <example>`. The mod lands in `mods/<id>`.
    Delete the example content the mod does not need.
@@ -26,7 +27,8 @@ in Bash and `.\mod.cmd` in PowerShell. Run it alone to list the commands.
 5. **Check it.** `mod check <id>` must end with `errors 0`. Each error names
    the file position and the reason. Explain any warning you leave in; one that
    names only other mods comes from them and is harmless.
-6. **Have them play it.** `mod play <id>` opens the game on a practice save.
+6. **Have them play it.** `mod play <id>` opens the game on a practice save; give
+   several ids to try mods together.
    Tell them where to go and what they should see there. A new game starts in
    Pallet Town: for anything further on, add `--my-save` or place it near Pallet
    Town while they try it. The step is done when they have seen it in the game: a
@@ -60,8 +62,27 @@ is long and in French. The exact field list is
 `sdk/docs/gen3-content-mod.v1.schema.json`. Full-size mods to learn from:
 <https://github.com/xpelch/ember-reborn-mods>.
 
-A mod can only do what this format describes. When an idea needs more, say so
-and offer the closest thing that works.
+## How mods fit together
+
+The engine reads the original game, then lays each mod on top in order. A mod is
+data: it says what exists, the engine decides how it runs. When an idea needs new
+engine behaviour, say so and offer the closest thing the format describes.
+
+- **One idea, one mod.** Split when the player could want one part without the
+  other. The mod on top lists the ids it builds on in `"requires"` (inside `"mod"`
+  in `mod.json`) and can then use their records: `my-pokemon:species/x`. The game
+  switches required mods on by itself, first.
+- **Change over copy.** To alter something that exists, write its id and only the
+  fields that differ. A field copied unchanged still overrides the mods below.
+- **Lists are replaced whole.** A move list, a team or a shop is written complete,
+  including the entries that stay.
+- **What clashes.** Two mods on the same tile, wild slot or evolution, or with
+  different values for the same game rule, are refused: pick another. Two mods on
+  the same field pass with a warning, and the later one wins. `play --my-save` and
+  `install` check against the mods the player has switched on.
+- **Ids are promises.** Saves keep a mod's Pokémon, flags and variables under its
+  ids. Once a mod is installed or shared, change names on screen freely and leave
+  the mod id and record ids alone.
 
 ## Rules the files follow
 
@@ -70,9 +91,7 @@ and offer the closest thing that works.
   A mod with none of these folders needs `"trainers": []` in `mod.json`.
 - The game's own things have short ids (`pidgey`, `route-1`). The mod's own
   things are written in full when another file names them: `my-mod:species/x`.
-- Writing only some fields of an existing Pokémon, move, ability, item or trainer
-  changes those fields and keeps the rest. An existing trainer can get a new team
-  but stays where they stand.
+- An existing trainer can get a new team but stays where they stand.
 - Texts can have an `en` and a `fr` version. Trainer names hold 10 characters,
   move names 12.
 - `mod tool tile <map> <x> <y>` says whether a character or an item can stand
