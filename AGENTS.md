@@ -62,6 +62,11 @@ is long and in French. The exact field list is
 `sdk/docs/gen3-content-mod.v1.schema.json`. Full-size mods to learn from:
 <https://github.com/xpelch/ember-reborn-mods>.
 
+A mod can also be a whole game mode: its own start, goal on screen and saves, with
+`"mode"` in `mod.json` (section "Mode de jeu"). Only one is on at a time. Offer it
+for a new way to play, not for a change to the adventure. `frontier-isle` and
+`steal-draft` in that repository are complete ones.
+
 ## How mods fit together
 
 The engine reads the original game, then lays each mod on top in order. A mod is
