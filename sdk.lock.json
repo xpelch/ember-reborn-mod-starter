@@ -1,6 +1,6 @@
 {
-  "game": "Ember Reborn 36",
-  "game_build": "7328980436a1fe364524db22ef5ff72996388c33",
-  "url": "https://github.com/xpelch/ember-reborn-mod-starter/releases/download/sdk-v36/ember-mod-sdk-v36.zip",
-  "sha256": "0e2d17581b55aeae63cbefb124b33fdf6256bd3d85479b8f3af2d7e7cdaaaad1"
+  "game": "Ember Reborn 37",
+  "game_build": "21c2f11e14d75e03979c67acb2f13f1280298a7c",
+  "url": "https://github.com/xpelch/ember-reborn-mod-starter/releases/download/sdk-v37/ember-mod-sdk-v37.zip",
+  "sha256": "eb3cc5330fa993462e167ed99df258becb9edf4287e3ee1bc53d99fda24b1175"
 }

@@ -15,7 +15,7 @@ play. No coding needed.
 
 You do this once.
 
-1. **Install the game.** Get [Ember Reborn 36](https://github.com/xpelch/ember-reborn-releases/releases/latest)
+1. **Install the game.** Get [Ember Reborn 37](https://github.com/xpelch/ember-reborn-releases/releases/latest)
    on your Windows PC, open it, choose your own FireRed ROM and wait for the title
    screen. The kit reads the names and places it needs from there.
 2. **Install [Claude Code](https://claude.com/claude-code).**
@@ -34,7 +34,7 @@ done when it says **"Everything works"**.
 | --- | --- |
 | Ember Reborn is not installed | Do step 1, then ask again |
 | The game has not loaded a ROM on this PC yet | Open the game once and choose your ROM |
-| The download failed | Check your connection. If someone gave you `ember-mod-sdk-v36.zip`, put it in this folder and ask again |
+| The download failed | Check your connection. If someone gave you `ember-mod-sdk-v37.zip`, put it in this folder and ask again |
 
 ## Your first mod
 
